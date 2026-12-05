@@ -1556,6 +1556,215 @@ body:not(.bgm-playing) .equalizer-bars i { animation: none; height: 3px; }
 .r-skill-fill.animated { transform: scaleX(1); }
 
 /* =================================================================
+   RESUME / CURRICULUM VITAE SECTION
+   ================================================================= */
+
+.r-resume-section-head {
+    max-width: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.r-resume-section-head > div:first-child {
+    max-width: 640px;
+}
+
+.r-resume-actions {
+    flex-shrink: 0;
+}
+
+.r-resume-sheet {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.r-resume-sheet::before,
+.r-resume-sheet::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.r-resume-sheet::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+}
+
+.r-resume-sheet::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+}
+
+.r-cv-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.r-cv-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cream);
+    line-height: 1.1;
+}
+
+.r-cv-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.35rem;
+}
+
+.r-cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--cream-dim);
+}
+
+.r-cv-links a {
+    overflow-wrap: anywhere;
+}
+
+.r-cv-links strong {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-muted);
+    font-weight: 500;
+    margin-right: 0.3rem;
+}
+
+.r-cv-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.r-cv-heading {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.r-cv-summary {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--cream-dim);
+}
+
+.r-cv-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.r-cv-skill-list,
+.r-cv-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.r-cv-skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.r-cv-skill-cat {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cream);
+}
+
+.r-cv-skill-val {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--cream-dim);
+}
+
+.r-cv-project-item {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--gold-dim);
+}
+
+.r-cv-project-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+}
+
+.r-cv-project-desc {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--cream-dim);
+}
+
+.r-cv-project-desc a {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-left: 0.35rem;
+    display: inline-block;
+}
+
+.r-cv-edu-degree {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+}
+
+.r-cv-edu-school {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--cream-dim);
+}
+
+/* =================================================================
    CONTACT SECTION
    ================================================================= */
 
@@ -1896,6 +2105,9 @@ body:not(.bgm-playing) .equalizer-bars i { animation: none; height: 3px; }
     .r-about-layout { grid-template-columns: 1fr; }
     .r-id-card { max-width: 320px; }
 
+    .r-resume-sheet { padding: 1.75rem 1.25rem; }
+    .r-cv-grid { grid-template-columns: 1fr; gap: 2rem; }
+
     .r-contact-layout { grid-template-columns: 1fr; }
     .r-form-row { grid-template-columns: 1fr; }
 
@@ -1910,8 +2122,48 @@ body:not(.bgm-playing) .equalizer-bars i { animation: none; height: 3px; }
 }
 
 @media (max-width: 480px) {
+    .r-section-inner { padding: 0 1.15rem; }
     .r-hero-title { font-size: 3rem; }
     .r-section-title { font-size: 2rem; }
+    .r-cv-name { font-size: 1.55rem; }
     .r-filter-tabs { flex-wrap: wrap; }
     .r-tab { font-size: 0.65rem; padding: 0.6rem 0.75rem; }
+}
+
+/* =================================================================
+   PRINT STYLES (Clean CV / Resume Export)
+   ================================================================= */
+
+@media print {
+    body > *:not(#resume) { display: none !important; }
+    body { background: #ffffff !important; color: #111827 !important; }
+    #resume { display: block !important; background: #ffffff !important; padding: 0 !important; }
+    #resume .r-section-header { display: none !important; }
+    #resume .r-section-inner { max-width: 100% !important; padding: 0 !important; }
+    .r-resume-sheet {
+        background: #ffffff !important;
+        border: none !important;
+        padding: 0 !important;
+        color: #111827 !important;
+        gap: 1.25rem !important;
+    }
+    .r-resume-sheet::before,
+    .r-resume-sheet::after { display: none !important; }
+    .r-cv-header { border-bottom-color: #9ca3af !important; padding-bottom: 1rem !important; }
+    .r-cv-name,
+    .r-cv-skill-cat,
+    .r-cv-project-title,
+    .r-cv-edu-degree { color: #0f172a !important; }
+    .r-cv-heading { color: #0f766e !important; border-bottom-color: #d1d5db !important; }
+    .r-cv-subtitle { color: #0f766e !important; }
+    .r-cv-summary,
+    .r-cv-skill-val,
+    .r-cv-project-desc,
+    .r-cv-edu-school,
+    .r-cv-links,
+    .r-cv-links strong { color: #374151 !important; }
+    .r-cv-links a,
+    .r-cv-project-desc a { color: #0f766e !important; }
+    .r-cv-project-item { border-left-color: #0f766e !important; }
+    .r-cv-grid { grid-template-columns: 1fr !important; gap: 1.25rem !important; }
 }
